@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bright and Shine | Premium Store</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- COLOR THEME & VARIABLES --- */
+        :root {
+            --primary-dark: #1a252f; /* Deep charcoal from 'Shine' */
+            --accent-champagne: #fdf3eb; /* Warm glow from background */
+            --accent-silver: #95a5a6; /* Silver from 'Bright' */
+            --white: #ffffff;
+            --bg-light: #fafafa;
+            --whatsapp-green: #25D366;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg-light);
+            color: var(--primary-dark);
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- MOVING FLASH RIBBON --- */
+        .announcement-bar {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 8px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .announcement-text {
+            display: inline-block;
+            animation: marquee 15s linear infinite;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100vw); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        /* Container ko flex banaya taake dono ek line mein aa jayein */
+.logo-container {
+    display: flex;
+    align-items: center; /* Yeh text aur image ko bilkul center mein ek line par layega */
+    gap: 12px; /* Image aur text ke darmiyan thora fasla */
+}
+
+/* Logo Image ki Styling */
+.logo-container img {
+    height: 50px;
+    width: 50px; /* Width aur Height same honi chahiye perfect circle ke liye */
+    border-radius: 50%; /* Yeh image ko bilkul gol (circle) kar dega */
+    border: 2px solid var(--accent-silver); /* Premium silver border */
+    object-fit: cover; /* Image ko stretch hone se bachayega */
+    background-color: var(--white); /* Agar image transparent hai to white background dega */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* Halka sa 3D pop-up effect */
+}
+
+/* Text ki Styling (Agar pehle se hai to theek hai, bas margin check kar lein) */
+.logo-text {
+    font-size: 24px;
+    font-weight: bold;
+    background: -webkit-linear-gradient(#95a5a6, #1a252f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0; /* Extra margin khatam karega taake alignment kharab na ho */
+    padding-top: 2px; /* Font line-height ki adjustment ke liye halka sa push */
+}
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+        nav ul li a {
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+        nav ul li a:hover {
+            color: var(--accent-silver);
+        }
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        .cart-icon-container {
+            position: relative;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--primary-dark);
+            color: var(--white);
+            font-size: 10px;
+            padding: 3px 6px;
+            border-radius: 50%;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+    
+    /* Yahan hum ne linear-gradient add kiya hai jo image par dark overlay banayega */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('media/hero.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Heading ko white karne aur thora shadow dene ke liye */
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #ffffff; /* Text White ho gaya */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6); /* Text ko mazeed pop karne ke liye shadow */
+}
+
+/* Paragraph ko white karne ke liye */
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #ffffff; /* Text White */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+        .btn {
+            padding: 15px 40px;
+            background-color: var(--primary-dark);
+            color: var(--white);
+            border: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn:hover {
+            background-color: var(--accent-silver);
+            color: var(--primary-dark);
+        }
+
+        /* --- PRODUCT GRID (IMPORT/EXPORT ITEMS) --- */
+        .products-section {
+            padding: 60px 5%;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: var(--white);
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+        .product-card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transform: translateY(-5px);
+        }
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background-color: var(--accent-champagne);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: var(--accent-silver);
+            font-size: 3rem;
+        }
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        .product-price {
+            font-weight: bold;
+            color: var(--accent-silver);
+            margin-bottom: 15px;
+        }
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid var(--primary-dark);
+            color: var(--primary-dark);
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .add-to-cart-btn:hover {
+            background: var(--primary-dark);
+            color: var(--white);
+        }
+
+        /* --- SLIDING CART --- */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .cart-slider {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 400px;
+            max-width: 100%;
+            height: 100%;
+            background: var(--white);
+            z-index: 1000;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: 0.4s ease-in-out;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-slider.active {
+            right: 0;
+        }
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-light);
+        }
+        .cart-header h2 { font-size: 1.5rem; }
+        .close-cart {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--accent-silver);
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .cart-item-info h4 { font-size: 1rem; margin-bottom: 5px; }
+        .cart-item-price { color: var(--accent-silver); font-weight: bold; }
+        .remove-item {
+            color: red;
+            cursor: pointer;
+            font-size: 12px;
+            border: none;
+            background: none;
+            margin-top: 5px;
+        }
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            background: var(--bg-light);
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .whatsapp-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--whatsapp-green);
+            color: var(--white);
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+        .whatsapp-btn:hover { background-color: #1ebe5d; }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            nav ul { display: none; } /* Hide nav on mobile for clean demo */
+            .hero-content h1 { font-size: 2rem; }
+            .cart-slider { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Flash Ribbon -->
+    <div class="announcement-bar">
+        <div class="announcement-text">
+            🚀 Premium Import & Export Collection | Free Shipping on Orders over $500 | Bright and Shine Exclusive Deals!
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+    <img src="media/logo.webp" alt="Bright and Shine Logo">
+    <div class="logo-text">BRIGHT & SHINE</div>
+</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Clothing</a></li>
+                <li><a href="#">Watches</a></li>
+                <li><a href="#">Shoes</a></li>
+            </ul>
+        </nav>
+        <div class="header-icons">
+            <i class="fas fa-search"></i>
+            <div class="cart-icon-container" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Global Trends, Delivered.</h1>
+            <p>Premium Clothes, Luxury Watches & Exclusive Footwear.</p>
+            <button class="btn">Shop Collection</button>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products-section">
+        <h2 class="section-title">Trending Now</h2>
+        <div class="product-grid">
+            
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image"><img class="product-image" src="media/product_1.webp"></div>
+                <h3 class="product-title">Premium Silk Shirt</h3>
+                <p class="product-price">$120.00</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Premium Silk Shirt', 120)">Add to Cart</button>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image"><img src="media/product_2.webp" class="product-image"></div>
+                <h3 class="product-title">Luxury Chronograph Watch</h3>
+                <p class="product-price">$450.00</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Luxury Chronograph Watch', 450)">Add to Cart</button>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image"><img src="media/product_3.webp" class="product-image"></div>
+                <h3 class="product-title">Classic Leather Oxford</h3>
+                <p class="product-price">$180.00</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Classic Leather Oxford', 180)">Add to Cart</button>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="product-image"><img src="media/product_4.webp" class="product-image"></div>
+                <h3 class="product-title">Designer Handbag</h3>
+                <p class="product-price">$300.00</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Designer Handbag', 300)">Add to Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sliding Cart -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-slider" id="cart-slider">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <i class="fas fa-times close-cart" onclick="toggleCart()"></i>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be injected here via JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="whatsapp-btn" onclick="checkoutWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Order on WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        let cart = [];
+        
+        // Toggle Cart UI
+        function toggleCart() {
+            document.getElementById('cart-slider').classList.toggle('active');
+            document.getElementById('cart-overlay').classList.toggle('active');
+        }
+
+        // Add Item to Cart
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+            
+            // Open cart automatically when item is added to impress client
+            document.getElementById('cart-slider').classList.add('active');
+            document.getElementById('cart-overlay').classList.add('active');
+        }
+
+        // Remove Item from Cart
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        // Update Cart Display
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotalPrice = document.getElementById('cart-total-price');
+            
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align:center; color:#95a5a6; margin-top:50px;">Your cart is empty.</p>';
+            } else {
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    cartItemsContainer.innerHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <h4>${item.name}</h4>
+                                <button class="remove-item" onclick="removeFromCart(${index})">Remove</button>
+                            </div>
+                            <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                        </div>
+                    `;
+                });
+            }
+
+            cartCount.innerText = cart.length;
+            cartTotalPrice.innerText = `$${total.toFixed(2)}`;
+        }
+
+        // WhatsApp Checkout Logic
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert("Please add items to your cart first!");
+                return;
+            }
+
+            let message = "Hello Bright & Shine! I would like to place an order for the following items:%0A%0A";
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item.name} - $${item.price}%0A`;
+                total += item.price;
+            });
+
+            message += `%0A*Total Amount: $${total.toFixed(2)}*%0A%0APlease let me know the payment and delivery process.`;
+
+            // Replace '923000000000' with your client's actual WhatsApp number
+            const whatsappNumber = "923000000000"; 
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${message}`;
+            
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Initialize UI
+        updateCartUI();
+    </script>
+</body>
+</html>
